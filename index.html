@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Beauty Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+<style>
+/* Reset & Base */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff;color:#111;overflow-x:hidden;}
+a{
+    text-decoration:none; 
+    color:inherit;
+}
+/* Sidebar */
+.sidebar{
+position:fixed;top:0;left:-250px;width:250px;height:100%;background:#111;color:#fff;transition:.4s;padding-top:100px;z-index:2000;
+}
+.sidebar.active{left:0;}
+.sidebar a{display:block;padding:15px 25px;font-size:18px;color:#fff;transition:.3s;}
+.sidebar a:hover{background:#ff3399;color:#fff;border-radius:6px;}
+.menu-btn{position:fixed;top:20px;left:20px;z-index:2100;background:#ff3399;color:#fff;padding:10px
+15px;border:none;border-radius:6px;cursor:pointer;transition:.3s;}
+.menu-btn:hover{background:#cc2973;}
+/* Hero */
+.hero{height:100vh;background:#ff3399;display:flex;justify-content:center;align-items:center;text-align:center;color:#fff;flex-direction:column;transition:1s;}
+.hero h1{font-size:48px;margin-bottom:15px;animation:fadeInDown 1.5s;}
+.hero p{font-size:20px;margin-bottom:25px;animation:fadeInUp 2s;}
+.btn-primary{
+    padding:12px 25px;
+    background:#fff;
+    color:#ff3399;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    font-size: larger;
+    cursor:pointer;
+    transition:.3s;
+}
+.btn-primary:hover{background:#ffccf0;color:#111;}
+/* Sections */
+section{padding:100px 8%;}
+h2{font-size:36px;color:#ff3399;text-align:center;margin-bottom:40px;}
+P{padding: 1rem; font-weight: 600;}
+/* Grid Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.card{background:#fff;color:#111;padding:20px;border-radius:12px;box-shadow:0 10px 30px
+rgba(0,0,0,0.1);transition:.3s;transform:translateY(0);}
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;border-radius:10px;margin-bottom:15px;transition:.3s;}
+.card img:hover{transform:scale(1.05);}
+.card p{
+    color: red;
+}
+/* Forms */
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border: 1px solid #fd02c7;
+    }
+/* Footer */
+footer{background:#111;color:#fff;padding:30px;text-align:center;}
+/* Floating WhatsApp */
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:18px;border-radius:50%;box-shadow:0 5px 15px rgba(0,0,0,0.2);z-index:2100;font-size:24px;display:flex;align-items:center;justify-content:center;transition:.3s;}
+.whatsapp-float:hover{background:#128c7e;}
+/* Animations */
+@keyframes fadeInDown{0%{opacity:0;transform:translateY(-20px);}100%
+{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#gallery">Gallery</a>
+<a href="#testimonials">Testimonials</a>
+<a href="#contact">Book Now</a>
+<a href="#faq">FAQ</a>
+</div>
+<button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>Elite Beauty & Personal Care</h1>
+<p>Luxury hair, nails, skin, and massage services that transform your look.</p>
+<button class="btn-primary" onclick="scrollToSection('contact')">Book Appointment</button>
+</section>
+<!-- SERVICES -->
+<section class="services" id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Hair Styling</h3>
+<p>Cutting, coloring, braiding, extensions.</p>
+<button class="btn-primary" onclick="bookWhatsApp('Hair Styling')">Book Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Nail Care</h3>
+<p>Manicure, pedicure, nail art.</p>
+<button class="btn-primary" onclick="bookWhatsApp('Nail Care')">Book Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Facial & Skin</h3>
+<p>Facials, peels, skincare packages.</p>
+<button class="btn-primary" onclick="bookWhatsApp('Facial & Skin')">Book Now</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Massage Therapy</h3>
+<p>Relaxing full-body and aromatherapy sessions.</p>
+<button class="btn-primary" onclick="bookWhatsApp('Massage Therapy')">Book Now</button>
+</div>
+</div>
+</section>
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<h2>Pricing & Packages</h2>
+<div class="grid">
+<div class="card"><h3>Basic Haircut</h3><p>MK 20-000</p></div>
+<div class="card"><h3>Deluxe Manicure</h3><p>MK 30-000</p></div>
+<div class="card"><h3>Facial Package</h3><p>MK 45-000</p></div>
+<div class="card"><h3>Full Body Massage</h3><p>MK 60-000</p></div>
+<div class="card"><h3>Combo Package</h3><p>Hair + Nails + Facial MK90-000</p></div>
+</div>
+</section>
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+<h2>Gallery</h2>
+<div class="grid">
+<img class="card" src="img/images (46).jpeg">
+<img class="card" src="img/images (48).jpeg">
+<img class="card" src="img/images (56).jpeg">
+<img class="card" src="img/images (57).jpeg">
+</div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+<h2>Testimonials</h2>
+<div class="grid">
+<div class="card">"Amazing experience! Haircut was perfect." - Jane</div>
+<div class="card">"Love my nails! Highly recommend." - Mary</div>
+<div class="card">"Facial rejuvenated my skin!" - Anna</div>
+</div>
+</section>
+<!-- CONTACT / BOOKING FORM -->
+<section class="contact" id="contact">
+<h2>Book Appointment / Contact</h2>
+<form onsubmit="sendBooking(event)">
+<input type="text" id="cname" placeholder="Full Name" required>
+<input type="tel" id="cphone" placeholder="Phone Number" required>
+<select id="cservice">
+<option>Hair Styling</option>
+<option>Nail Care</option>
+<option>Facial & Skin</option>
+<option>Massage Therapy</option>
+<option>Combo Package</option>
+</select>
+<select id="cstaff">
+<option>Any Available</option>
+<option>Stylist A</option>
+<option>Stylist B</option>
+<option>Therapist C</option>
+</select>
+<input type="date" id="cdate" required>
+<input type="time" id="ctime" required>
+<textarea id="cmessage" placeholder="Additional Notes"></textarea>
+<button class="btn-primary">Send Booking</button>
+</form>
+</section>
+<!-- FAQ -->
+<section class="faq" id="faq">
+<h2>FAQ</h2>
+<div class="grid">
+<div class="card"><h3>Do you offer home services?</h3><p>Yes, by appointment only.</p></div>
+<div class="card"><h3>Can I reschedule?</h3><p>Yes, contact us via WhatsApp to reschedule.</p></div>
+<div class="card"><h3>Are products included?</h3><p>We use professional-grade products.</p></div>
+</div>
+</section>
+<footer>
+<p>© 2026 Elite Beauty Salon | WhatsApp: 0994047333</p>
+</footer>
+<!-- WhatsApp Floating -->
+<a class="whatsapp-float" href="https://wa.me/265994047333?text=Hello%20Elite%20Salon!">💬</a>
+<script>
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('active');}
+// Scroll to section
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+// Service card booking
+function bookWhatsApp(service){
+let message=`Hello Elite Salon, I want to book a ${service} service.`;
+window.open(`https://wa.me/265994047333?text=${encodeURIComponent(message)}`);
+}
+// Booking form
+function sendBooking(e){
+e.preventDefault();
+let name=document.getElementById('cname').value;
+let phone=document.getElementById('cphone').value;
+let service=document.getElementById('cservice').value;
+let staff=document.getElementById('cstaff').value;
+let date=document.getElementById('cdate').value;
+let time=document.getElementById('ctime').value;
+let message=document.getElementById('cmessage').value;
+let fullMessage=`Hello Elite Salon,%0AName: ${name}%0APhone: ${phone}%0AService: ${service}%0AStaff:
+${staff}%0ADate: ${date}%0ATime: ${time}%0ANotes: ${message}`;
+window.open(`https://wa.me/265994047333?text=${fullMessage}`);
+}
+</script>
+</body>
+</html>
